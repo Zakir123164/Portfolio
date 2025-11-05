@@ -1,150 +1,82 @@
 import React from "react";
-import { FaReact } from "react-icons/fa";
-import { FaHtml5 } from "react-icons/fa6";
-import { SiNextdotjs } from "react-icons/si";
-import { RiNodejsLine } from "react-icons/ri";
-import { SiExpress } from "react-icons/si";
-import { SiMongodb } from "react-icons/si";
-import { RiTailwindCssFill } from "react-icons/ri";
-import { FaDatabase } from "react-icons/fa6";
-import { FaGithub } from "react-icons/fa6";
+import { FaReact, FaGithub } from "react-icons/fa";
+import { FaHtml5, FaDatabase } from "react-icons/fa6";
+import { SiNextdotjs, SiExpress, SiMongodb } from "react-icons/si";
+import { RiNodejsLine, RiTailwindCssFill } from "react-icons/ri";
 
 const Service = () => {
+  const services = [
+    {
+      icon: <FaHtml5 className="text-5xl text-amber-600 pb-8" />,
+      title: "HTML & CSS",
+      desc: "Core building blocks of modern web design with responsive layouts.",
+    },
+    {
+      icon: <FaReact className="text-5xl text-blue-400 pb-8" />,
+      title: "React.js",
+      desc: "Building fast and dynamic user interfaces using React components and hooks.",
+    },
+    {
+      icon: <SiNextdotjs className="text-5xl text-white pb-8" />,
+      title: "Next.js",
+      desc: "Creating SEO-friendly and high-performance web apps with Next.js framework.",
+    },
+    {
+      icon: <RiNodejsLine className="text-5xl text-green-600 pb-8" />,
+      title: "Node.js",
+      desc: "Server-side JavaScript development for scalable applications and APIs.",
+    },
+    {
+      icon: <SiExpress className="text-5xl text-amber-400 pb-8" />,
+      title: "Express.js",
+      desc: "Minimal and flexible Node.js framework for backend REST APIs.",
+    },
+    {
+      icon: <SiMongodb className="text-5xl text-green-600 pb-8" />,
+      title: "MongoDB",
+      desc: "NoSQL database for managing and storing data efficiently.",
+    },
+    {
+      icon: <RiTailwindCssFill className="text-5xl text-blue-400 pb-8" />,
+      title: "Tailwind CSS",
+      desc: "Modern utility-first CSS framework for responsive UI design.",
+    },
+    {
+      icon: <FaDatabase className="text-5xl text-green-300 pb-8" />,
+      title: "REST APIs",
+      desc: "Designing structured and secure API endpoints for client-server communication.",
+    },
+    {
+      icon: <FaGithub className="text-5xl text-white pb-8" />,
+      title: "Git & GitHub",
+      desc: "Version control and collaborative development using Git workflow.",
+    },
+  ];
+
   return (
-    <>
-      <section id="Service" className="container">
-        <div className="content  mt-[110px]">
-          <h2 className="text-4xl font-bold font text-center mb-20 font-sans">
-            Services
-          </h2>
+    <section id="Service" className="container mx-auto px-4 py-20">
+      <h2 className="text-4xl font-bold text-center mb-16 font-sans text-white">
+        Services
+      </h2>
 
-          <div className="skill-part flex justify-between mb-10 flex-wrap">
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-amber-600 pb-8">
-                <FaHtml5 />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-                HTML & CSS
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-                Core building blocks of mordern web design with responsive
-                layouts.{" "}
-              </p>
-            </div>
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-blue-400 pb-8">
-                <FaReact  />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-               React.js
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-              Building first and dynamic user interface usingreact components and hooks.
-              </p>
-            </div>
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-white pb-8">
-                <SiNextdotjs />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-                Next.js
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-              Creating SEO-friendly and high-performance web apps with Next.js framework
-              </p>
-            </div>
-
-            
+      {/* Responsive grid layout */}
+      <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((service, index) => (
+          <div
+            key={index}
+            className="bg-gray-950 rounded-xl p-8 flex flex-col justify-center items-start hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
+          >
+            {service.icon}
+            <h2 className="text-2xl font-bold pb-3 text-amber-600 font-sans">
+              {service.title}
+            </h2>
+            <p className="text-lg font-sans font-medium text-[#575757] leading-relaxed">
+              {service.desc}
+            </p>
           </div>
-          <div className="skill-part flex justify-between mb-10 flex-wrap">
-
-              <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-green-600 pb-8">
-                <RiNodejsLine  />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-               Node.js
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-              Server-side Javascript development for scable applications and Apis
-              </p>
-            </div>
-
-              <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-amber-400 pb-8">
-                <SiExpress  />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-              Express.js
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-              Minimal and Flexibale Node.js framework for backend REST Apis.
-              </p>
-            </div>
-
-                 <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-green-600 pb-8">
-                <SiMongodb />
-
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-               MongoDB
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-             NoSQL database for managing and strong data efficiently.
-              </p>
-            </div>
-            
-          </div>
-          <div className="skill-part flex justify-between mb-10 flex-wrap">
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-blue-400 pb-8">
-                <RiTailwindCssFill  />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-              Tailwind CSS
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-             Moder utility-first css framework for and responsive UI design.
-              </p>
-            </div>
-
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950  rounded-xl ">
-              <button className="text-5xl text-green-300 pb-8">
-                <FaDatabase  />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-               REST APIs
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-             designing structured and secure api endPoints for client-server communication
-              </p>
-            </div>
-
-            <div className="partone w-[400px] h-[322px] px-7 flex flex-col justify-center bg-gray-950 shadow-xl rounded-xl ">
-              <button className="text-5xl text-white pb-8">
-                <FaGithub   />
-              </button>
-              <h2 className="text-2xl font-bold pb-4 text-amber-600 font-sans">
-               GIT & Github
-              </h2>
-              <p className="  text-xl font-sans font-medium text-[#575757] ">
-              Version control and collaborative development using Git Workflow.
-              </p>
-            </div>
-
-          
-
-            
-          </div>
-        </div>
-      </section>
-    </>
+        ))}
+      </div>
+    </section>
   );
 };
 
